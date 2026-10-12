@@ -1,0 +1,40 @@
+# Standards
+
+Standards for how AI agents should build things in my projects: mostly code, but also anything else that benefits from a written-down way of doing it.
+
+Each standard is a set of instructions for an AI coding agent. It is not documentation for people. The goal is that every project, and every agent working on it, does things the same way.
+
+## Standards
+
+| Standard | Scope | Status |
+| --- | --- | --- |
+| [GDScript](godot/gdscript.md) | GDScript style, typing, script layout, nodes, update loops, signals (Godot 4.x) | Draft |
+
+## Using a standard
+
+Point the project's agent instructions (`CLAUDE.md`, `AGENTS.md`, etc.) at the standards it should follow, either by copying the file into the project or by referencing it.
+
+## Repository layout
+
+```
+standards/
+├── README.md        # This file: what the repo is and an index of standards
+└── <topic>/         # One folder per topic, e.g. godot/
+    └── <name>.md    # One file per standard, e.g. gdscript.md
+```
+
+Folders are `kebab-case`. Files are `kebab-case.md`.
+
+## Writing a standard
+
+Standards are read by AI, so optimize for that:
+
+- **Terse.** Short imperative rules grouped under headings. No intros, rationale, or filler.
+- **Unambiguous.** One way to do each thing. "Either is fine" is not a rule.
+- **Examples only when needed.** Add a short code snippet only when the text alone could be misread.
+- **Official baseline first.** Start from the upstream style guide (e.g. Godot's docs), then add or override with our rules inline.
+- **Explicit prohibitions.** Say "No X" plainly when something is banned (e.g. "No `await`").
+
+## Changing a standard
+
+Edit the file directly. Existing projects don't need to be rewritten. Apply changes to new work and to code as it's touched.
