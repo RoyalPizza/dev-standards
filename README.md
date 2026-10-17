@@ -9,6 +9,7 @@ Each standard is a set of instructions for an AI coding agent. It is not documen
 | Standard | Scope | Status |
 | --- | --- | --- |
 | [GDScript](godot/gdscript.md) | GDScript style, typing, script layout, nodes, update loops, signals (Godot 4.x) | Draft |
+| [C++](cpp/cpp.md) | C-style (Petzold) C++: allowed C++ subset, structs + free functions, switch dispatch, script-only builds | Draft |
 
 ## Using a standard
 
