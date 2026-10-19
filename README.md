@@ -13,6 +13,10 @@ Each standard is a set of instructions for an AI coding agent. It is not documen
 | [Unity](unity/unity.md) | Project layout | Draft |
 | [C# (Unity)](unity/csharp.md) | C# style, typing, script layout, GameObjects, update loops, events (Unity) | Draft |
 | [C++](cpp/cpp.md) | C-style C++: allowed C++ subset, structs + free functions, switch dispatch, script-only builds | Draft |
+| [Web](web/web.md) | Web project layout, architecture, HTTP API, security, data, settings, running | Draft |
+| [HTML/CSS](web/html.md) | HTML markup, page skeleton, classless CSS base + app.css | Draft |
+| [JavaScript](web/javascript.md) | Vanilla browser JS, no build: style, DOM, API calls | Draft |
+| [PHP](web/php.md) | Procedural PHP (PSR style): endpoints, PDO/SQLite, errors, logging | Draft |
 
 ## Using a standard
 
