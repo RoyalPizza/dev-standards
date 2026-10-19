@@ -130,7 +130,8 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 ```
 
 ## Platform
-- Call platform APIs (Win32, POSIX) directly from the module that needs them. No wrapper layers or abstractions over the OS.
+- Default: call platform APIs (Win32, POSIX) directly from the module that needs them. No wrapper layer.
+- A platform layer is allowed only when the project targets more than one OS or its instructions ask for one (an engine, a Dear ImGui backend). It is one module per platform (`platform_win32.cpp`, `platform_linux.cpp`) behind a shared `platform.h` of free functions. Never add one speculatively.
 - Text is UTF-8 inside the program. On Windows call the `W` APIs and convert at the call site. No `TCHAR`, no `A` APIs.
 
 ## Memory
