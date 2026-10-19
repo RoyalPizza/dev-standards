@@ -8,7 +8,10 @@ Each standard is a set of instructions for an AI coding agent. It is not documen
 
 | Standard | Scope | Status |
 | --- | --- | --- |
+| [Godot](godot/godot.md) | Project layout (Godot 4.x) | Draft |
 | [GDScript](godot/gdscript.md) | GDScript style, typing, script layout, nodes, update loops, signals (Godot 4.x) | Draft |
+| [Unity](unity/unity.md) | Project layout | Draft |
+| [C# (Unity)](unity/csharp.md) | C# style, typing, script layout, GameObjects, update loops, events (Unity) | Draft |
 | [C++](cpp/cpp.md) | C-style (Petzold) C++: allowed C++ subset, structs + free functions, switch dispatch, script-only builds | Draft |
 
 ## Using a standard
@@ -25,6 +28,8 @@ standards/
 ```
 
 Folders are `kebab-case`. Files are `kebab-case.md`.
+
+Exceptions, always all caps: `README.md`, `TASKS.md`, and any name a tool requires (`CLAUDE.md`, `AGENTS.md`). No other file is all caps.
 
 ## Writing a standard
 
