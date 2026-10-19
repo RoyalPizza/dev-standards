@@ -12,7 +12,7 @@ Each standard is a set of instructions for an AI coding agent. It is not documen
 | [GDScript](godot/gdscript.md) | GDScript style, typing, script layout, nodes, update loops, signals (Godot 4.x) | Draft |
 | [Unity](unity/unity.md) | Project layout | Draft |
 | [C# (Unity)](unity/csharp.md) | C# style, typing, script layout, GameObjects, update loops, events (Unity) | Draft |
-| [C++](cpp/cpp.md) | C-style (Petzold) C++: allowed C++ subset, structs + free functions, switch dispatch, script-only builds | Draft |
+| [C++](cpp/cpp.md) | C-style C++: allowed C++ subset, structs + free functions, switch dispatch, script-only builds | Draft |
 
 ## Using a standard
 

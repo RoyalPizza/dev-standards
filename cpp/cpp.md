@@ -1,6 +1,8 @@
-# C++ Standard (C-style, C++20 compiler)
+# C++ Standard (C-style)
 
-Base: C written in the style of Charles Petzold's *Programming Windows*: plain structs, free functions, `switch`-based dispatch, explicit control flow. A small allowlist of C++ features is permitted. Simplicity and readability come first. When in doubt, write it the way C would.
+Base: C-style code compiled as C++20: plain structs, free functions, `switch`-based dispatch, explicit control flow. A small allowlist of C++ features is permitted. Simplicity and readability come first. When in doubt, write it the way C would.
+
+Similar to Orthodox C++, but bans classes and member functions, and allows the `std` containers listed under Allowed C++.
 
 ## Project layout
 ```
@@ -22,6 +24,7 @@ project-name/
 - Headers `.h`, sources `.cpp`. A module is a `.h`/`.cpp` pair: `packet_queue.h` + `packet_queue.cpp`.
 - `#pragma once` in every header. No include guards.
 - Headers hold struct definitions, constants, and function declarations. Function bodies go in the `.cpp`.
+- `.cpp` order, top to bottom: includes, constants, `static` data, `static` function declarations, public functions in header order, `static` function definitions. The file containing `main`/`WinMain` puts it first among the functions.
 
 ## Includes
 - Order, blank line between groups: own header (in `.cpp`), project headers, platform headers (`<windows.h>` etc.), standard library.
@@ -70,7 +73,10 @@ Only these. Anything not listed is not allowed.
 - Pass by `const&` to read, by `&` or pointer to modify, by value for small types.
 - Module-private functions and data: `static` in the `.cpp`.
 - No mutable globals across files. A module may keep file-level `static` state when it is genuinely single-instance (the window, the audio device).
+- No `static` local variables. State that outlives a call, including window procedure state, goes in file-level `static` data or a struct.
 - No magic numbers: named `constexpr` constants.
+- Table-driven over repeated code: when cases differ only in data, put the data in a `constexpr` array of structs and loop over it instead of writing an `if` chain or a `case` per entry.
+- Compute derived values once, at init or when their inputs change, and store them. Don't recompute every frame or every message.
 - Prefer duplicated code over shared abstractions. Finished code must not break when other code changes.
 - Keep functions short; one job each. Early return over nested `if`.
 
@@ -123,11 +129,17 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 }
 ```
 
+## Platform
+- Call platform APIs (Win32, POSIX) directly from the module that needs them. No wrapper layers or abstractions over the OS.
+- Text is UTF-8 inside the program. On Windows call the `W` APIs and convert at the call site. No `TCHAR`, no `A` APIs.
+
 ## Memory
-- Dynamic storage: `std::vector` / `std::string`. Avoid raw heap allocation.
+- Size known and small (fixed-length names, small lookup tables): `std::array` on the stack or in the struct.
+- Size unbounded or large: `std::vector` / `std::string`. Avoid raw heap allocation.
 - When a heap object is unavoidable: explicit `_create`/`_destroy` function pair in the same module, using `new`/`delete`. Every `create` has exactly one matching `destroy` call site.
 - Raw pointers are non-owning unless returned by a `_create` function.
 - Platform handles (files, windows, GPU objects) are released by an explicit `_shutdown`/`_close` function, in reverse order of creation.
+- Short-lived resources are acquired and released in the same function, release written right after the code that uses it: `BeginPaint`/`EndPaint`, `GetDC`/`ReleaseDC`, `SelectObject` then restore the old object.
 
 ## Error handling
 - Functions that can fail return `bool` (or an `enum class` error code when the caller needs to tell failures apart). Results go through an out parameter.
