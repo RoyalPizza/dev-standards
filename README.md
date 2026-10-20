@@ -10,8 +10,10 @@ Each standard is a set of instructions for an AI coding agent. It is not documen
 | --- | --- | --- |
 | [Godot](godot/godot.md) | Project layout (Godot 4.x) | Draft |
 | [GDScript](godot/gdscript.md) | GDScript style, typing, script layout, nodes, update loops, signals (Godot 4.x) | Draft |
+| [Godot architecture](godot/architecture/architecture.md) | 2D game architecture for AI building and testing: maps, walkability, map tools, autoplay testing, cutscenes | Draft |
 | [Unity](unity/unity.md) | Project layout | Draft |
 | [C# (Unity)](unity/csharp.md) | C# style, typing, script layout, GameObjects, update loops, events (Unity) | Draft |
+| [Unity → Godot conversion](unity-to-godot-conversion/unity-to-godot-conversion.md) | Porting a Unity 2D game to Godot 4.x: process, Unity data, parity testing, builds, gotchas, lessons | Draft |
 | [C++](cpp/cpp.md) | C-style C++: allowed C++ subset, structs + free functions, switch dispatch, script-only builds | Draft |
 | [Web](web/web.md) | Web project layout, architecture, HTTP API, security, data, settings, running | Draft |
 | [HTML/CSS](web/html.md) | HTML markup, page skeleton, classless CSS base + app.css | Draft |
