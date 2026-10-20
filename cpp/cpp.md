@@ -7,7 +7,7 @@ Similar to Orthodox C++, but bans classes and member functions, and allows the `
 ## Project layout
 ```
 project-name/
-    src/           all project source (.h/.cpp)
+    src/           all project source (.hpp/.cpp)
     bin/           build output: executables, .pdb, runtime files
     obj/           intermediate build files: .obj/.o
     third-party/   vendored libraries, one folder per library
@@ -21,14 +21,14 @@ project-name/
 ## Files
 - UTF-8, LF line endings.
 - Folders `kebab-case`. Files `snake_case`: `src/packet_queue.cpp`.
-- Headers `.h`, sources `.cpp`. A module is a `.h`/`.cpp` pair: `packet_queue.h` + `packet_queue.cpp`.
+- Headers `.hpp`, sources `.cpp`. A module is a `.hpp`/`.cpp` pair: `packet_queue.hpp` + `packet_queue.cpp`.
 - `#pragma once` in every header. No include guards.
 - Headers hold struct definitions, constants, and function declarations. Function bodies go in the `.cpp`.
 - `.cpp` order, top to bottom: includes, constants, `static` data, `static` function declarations, public functions in header order, `static` function definitions. The file containing `main`/`WinMain` puts it first among the functions.
 
 ## Includes
 - Order, blank line between groups: own header (in `.cpp`), project headers, platform headers (`<windows.h>` etc.), standard library.
-- Project includes with quotes, paths from the source root: `#include "net/packet_queue.h"`. No `../`.
+- Project includes with quotes, paths from the source root: `#include "net/packet_queue.hpp"`. No `../`.
 - Include what you use. Don't rely on transitive includes.
 
 ## Naming
@@ -131,7 +131,7 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
 ## Platform
 - Default: call platform APIs (Win32, POSIX) directly from the module that needs them. No wrapper layer.
-- A platform layer is allowed only when the project targets more than one OS or its instructions ask for one (an engine, a Dear ImGui backend). It is one module per platform (`platform_win32.cpp`, `platform_linux.cpp`) behind a shared `platform.h` of free functions. Never add one speculatively.
+- A platform layer is allowed only when the project targets more than one OS or its instructions ask for one (an engine, a Dear ImGui backend). It is one module per platform (`platform_win32.cpp`, `platform_linux.cpp`) behind a shared `platform.hpp` of free functions. Never add one speculatively.
 - Text is UTF-8 inside the program. On Windows call the `W` APIs and convert at the call site. No `TCHAR`, no `A` APIs.
 
 ## Memory
