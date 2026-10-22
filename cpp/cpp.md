@@ -38,9 +38,8 @@ project-name/
 - `snake_case`: functions, variables, parameters, struct members.
 - `CONSTANT_CASE`: constants, enum members, macros.
 - Module prefix on public functions: `packet_queue_push(...)`, `packet_queue_is_full(...)`.
-- Booleans: `is_`/`has_`/`can_`.
 - No Hungarian notation. No `m_`/`g_` prefixes.
-- No abbreviations except `id`, `ui`, `hp`, `ptr`, `len`, `buf`, loop `i`/`j`. Platform API names (`hwnd`, `msg`, `hdc`) are fine when talking to that API.
+- No abbreviations except `id`, `ui`, `ptr`, `len`, loop `i`/`j`. Platform API names (`hwnd`, `msg`, `hdc`) are fine when talking to that API.
 
 ## Formatting
 - 4 spaces. No tabs. Lines < 100 chars.
@@ -159,7 +158,7 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
 ## Logging
 - All logging, warnings, and errors go through the project's logging module. No direct `printf`, `std::cout`, or `OutputDebugString` outside it.
-- The logging module formats with `printf`/`snprintf`. Logging functions take a format string and arguments: `log_info("hp: %d", hp)`.
+- The logging module formats with `printf`/`snprintf`. Logging functions take a format string and arguments: `log_info("health: %d", health)`.
 
 ## Settings
 - Settings files are INI or TOML. INI is hand-parsed; TOML uses a vendored parser (tomlc99). No JSON, XML, or YAML for settings.
