@@ -153,9 +153,9 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
 ## File I/O
 - C stdio by default: `fopen`/`fread`/`fwrite`/`fclose`. Portable, needs no platform layer.
-- On Windows, open with `_wfopen` and convert the UTF-8 path at the call site, so non-ASCII paths work.
+- On Windows, open with `_wfopen` and convert the UTF-8 path to wide, so non-ASCII paths work. A small wrapper that does both is fine.
 - The platform API (`CreateFileW`, `open`) only when stdio can't do the job: memory-mapped files, async I/O, file locking, replacing an existing file.
-- `fclose` in the same function as `fopen`, on every return path.
+- `fclose` in the same function as `fopen`, on every return path. A wrapper that only opens and returns the `FILE*` counts as `fopen`. Never store an open `FILE*` in a struct or global.
 
 ## Logging
 - All logging, warnings, and errors go through the project's logging module. No direct `printf`, `std::cout`, or `OutputDebugString` outside it.
