@@ -53,6 +53,7 @@ project-name/
 Only these. Anything not listed is not allowed.
 - `std::vector`, `std::array`, `std::string`, `std::string_view`, `std::unordered_map`.
 - `<algorithm>` functions on the above (`std::sort`, `std::find`, ...).
+- `std::filesystem` for paths and folders. Only the overloads that take a `std::error_code`; the others throw.
 - References, `const`, `constexpr`, `nullptr`, `enum class`, `static_assert`.
 - Range-based `for`. Default member initializers in structs.
 - Designated initializers: `Packet packet = { .id = 3, .len = 16 };`. Fields in declaration order.
@@ -153,15 +154,16 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 ## File I/O
 - C stdio by default: `fopen`/`fread`/`fwrite`/`fclose`. Portable, needs no platform layer.
 - On Windows, open with `_wfopen` and convert the UTF-8 path at the call site, so non-ASCII paths work.
-- The platform API (`CreateFileW`, `open`) only when stdio can't do the job: memory-mapped files, async I/O, file locking.
+- The platform API (`CreateFileW`, `open`) only when stdio can't do the job: memory-mapped files, async I/O, file locking, replacing an existing file.
 - `fclose` in the same function as `fopen`, on every return path.
 
 ## Logging
 - All logging, warnings, and errors go through the project's logging module. No direct `printf`, `std::cout`, or `OutputDebugString` outside it.
 - The logging module formats with `printf`/`snprintf`. Logging functions take a format string and arguments: `log_info("health: %d", health)`.
+- A command-line program's results (what scripts read) also go through the logging module, through an output function that writes to stdout. Log messages go to stderr.
 
 ## Settings
-- Settings files are INI or TOML. INI is hand-parsed; TOML uses a vendored parser (tomlc99). No JSON, XML, or YAML for settings.
+- Settings files are INI or TOML. INI is hand-parsed; TOML uses a vendored parser (tomlc17). No JSON, XML, or YAML for settings.
 
 ## Building
 - No build system (no CMake, Make, MSBuild projects, Ninja, premake). Builds are plain scripts that call the native compiler directly.
@@ -169,6 +171,7 @@ LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 - Scripts live in the project root. Object files go to `obj/`, final output to `bin/`.
 - Debug by default. Pass `release` as the first argument for an optimized build.
 - C++20. Warnings as errors.
+- Vendored code is compiled separately with warnings off (`/W0`, `-w`), and its headers are included as external (`/external:I` with `/external:W0`, `-isystem`), so warnings in code we don't own can't fail the build.
 
 ```bat
 @echo off
@@ -194,7 +197,7 @@ $CXX obj/*.o -o bin/app
 ```
 
 ## Testing
-- No test frameworks (GoogleTest, Catch2). Tests, if a project has them, are plain functions using `assert`.
+- No test frameworks (GoogleTest, Catch2). Tests, if a project has them, are plain functions that `assert`, or that report each failure and exit non-zero.
 
 ## Comments
 - Short comment above each function in the header saying what it does and what it returns on failure.
