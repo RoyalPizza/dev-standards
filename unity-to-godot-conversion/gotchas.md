@@ -4,8 +4,9 @@ Concrete traps hit during the Unicorn Training port. Each cost real time.
 
 ## Godot, headless runs
 - `--check-only` prints no warnings. Only the warnings-as-errors promotion makes them visible.
-- Autoloads don't exist under `--script`. Test anything that touches an autoload as a scene.
-  `--check-only` reporting "Identifier not found: <Autoload>" is expected, not a real error.
+- Autoloads don't exist when a `--script` is compiled. Run every `-s` script through `launch.gd`
+  ([`godot.md`](../godot/godot.md#headless-scripts)). `--check-only` reporting "Identifier not found:
+  <Autoload>" is expected, not a real error.
 - A new `class_name` needs an import pass before headless runs see it:
   `godot --headless --editor --quit-after 2000 --path godot`. Otherwise `Could not find type "…"`.
 - A parse error leaves a test scene with no script; nothing calls `quit()` and the run hangs forever.

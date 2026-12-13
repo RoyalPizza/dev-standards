@@ -7,7 +7,7 @@ screenshots and scenarios confirm. Build this in week 1. Reference implementatio
 ## Layers
 | Layer | Runs | Purpose |
 | --- | --- | --- |
-| Logic tests | `godot --headless --script res://tests/test_x.gd` | Pure logic (save, math). No autoloads. |
+| Logic tests | `godot --headless -s res://tools/launch.gd -- res://tests/test_x.gd` | Pure logic (save, math), autoloads available |
 | Smoke scenes | `godot --headless res://tests/x_smoke.tscn` | Real tree, autoloads active, per system |
 | Scenarios | scenario runner + plain-text files | Drive the game like a player via cheats |
 | Sweeps | scenario commands | Every door, every arena, every room |
