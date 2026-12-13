@@ -71,7 +71,7 @@ Each ban has a reason, so cases not listed can be judged the same way.
 - iostreams (`std::cout`, `std::cin`, `std::fstream`). Built on operator overloading and a virtual class hierarchy. Formatting state sticks (`std::hex` stays on for later output), the `<<` chains are verbose next to a `printf` format string, and the headers are heavy to compile.
 - `std::format`. Heavy templates: slow to compile, huge error messages. Use `snprintf`.
 - Namespaces of our own, and `using namespace`. Module prefixes already do the job of a namespace; `using namespace` hides where a name comes from.
-- Macros except platform/compiler switches and logging call-site capture. Macros ignore scope and types and can't be stepped through in a debugger. Use `constexpr` and functions.
+- Macros other than simple `#define` constants, platform/compiler switches, and logging call-site capture. Function-like macros, multi-line macros, `#`/`##` tricks and macros that hide code ignore scope and types and can't be stepped through in a debugger. Use functions.
 
 ## Data and functions
 - Data lives in plain `struct`s. Behavior lives in free functions that take the struct by pointer or reference.
@@ -79,7 +79,8 @@ Each ban has a reason, so cases not listed can be judged the same way.
 - Module-private functions and data: `static` in the `.cpp`.
 - No mutable globals across files. A module may keep file-level `static` state when it is genuinely single-instance (the window, the audio device).
 - No `static` local variables. State that outlives a call, including window procedure state, goes in file-level `static` data or a struct.
-- No magic numbers: named `constexpr` constants.
+- No magic numbers: named constants. `constexpr` by default; a simple `#define` is fine too.
+- A `#define` constant is one name for one literal value: `#define MAX_PEERS 32`, `#define APP_NAME "Hanko"`. Nothing else in it, no parameters. Useful where a `constexpr` doesn't fit, e.g. joining string literals at compile time (`"\\" APP_NAME "\\"`).
 - Table-driven over repeated code: when cases differ only in data, put the data in a `constexpr` array of structs and loop over it instead of writing an `if` chain or a `case` per entry.
 - Share plain functions freely. Don't build generic or configurable code to merge things that are only similar; write each one out. Finished code must not break when other code changes.
 - Keep functions short; one job each. Early return over nested `if`.
