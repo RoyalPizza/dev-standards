@@ -9,7 +9,7 @@ sprites, real-time combat) and Battle Gem Ponies (BGP: grid tilemaps, turn-based
 | [world.md](world.md) | Map structure: tile layers, entities, collision, walkability, story groups, navigation |
 | [map-tools.md](map-tools.md) | How AI reads, edits and validates maps (closed, reachable, wired) |
 | [testing.md](testing.md) | Test layers, autopilot, goal commands, sweeps, progression, battle tests |
-| [cutscenes.md](cutscenes.md) | Cutscenes as step scripts that share the test command vocabulary |
+| [cutscenes.md](cutscenes.md) | Cutscenes as one GDScript each: an `enum` of steps on a small `Cutscene` base |
 | [team-presentation.md](team-presentation.md) | For people: what we did in BGP/UT, what hurt, how we build going forward |
 | [handoff.md](handoff.md) | Discussion state: decided, open, next steps |
 
@@ -33,13 +33,13 @@ AI can't look at a scene and know it's good, and it can't play the game. Fix bot
 5. **Tests are goals, not recordings.** `walk_to npc:Mom` then `interact`, solved by a pathfinder and
    carried out by pressing the same input actions a player presses. Input recordings are only for
    reproducing bugs. See [testing.md](testing.md).
-6. **One command vocabulary.** Cheats, scenario tests, cutscenes and the autopilot share one set of
-   commands (`walk_to`, `face`, `interact`, `say`, `set_flag`, ...). A cutscene is a scenario the
-   player watches. See [cutscenes.md](cutscenes.md).
+6. **One command vocabulary for tests.** Cheats, scenario tests and the autopilot share one set of
+   commands (`walk_to`, `face`, `interact`, `set_flag`, ...). Cutscenes are GDScript that call the
+   same game functions those commands call. See [cutscenes.md](cutscenes.md).
 7. **Determinism first.** One seeded RNG, fixed physics tick and timescale control from day one. A
    failing run must be repeatable from its seed and start preset.
-8. **Google Sheets is the source for design data** (flags, items, moves, abilities, dialogue,
-   encounters). See "Data pipeline" below.
+8. **Godot is the only source for game data.** One `.tres` per item, edited by AI as text and by
+   people in an editor plugin. No spreadsheets, no importer. See "Game data" below.
 9. **No third-party test framework** (GUT, GdUnit4). Plain headless test scenes, the cheat processor
    and the scenario runner cover it, and they work the same in Unity.
 
@@ -50,17 +50,24 @@ AI can't look at a scene and know it's good, and it can't play the game. Fix bot
   plus `--scenario <file>` to run a test. They call the same cheat commands as the console.
 - Debug builds only, like all cheats.
 
-## Data pipeline
-The designer edits tables in Google Sheets; the game never reads the sheet directly.
-- `tools/sheets_import` downloads each tab as CSV to `data/sheets/<sheet>/<tab>.csv`, then generates
-  `.tres` resources and code lists (`res://data/flags.gd`) from them.
-- Validates while importing: unique ids, required columns, typed values, every reference resolves
-  (move → effect, encounter → pony, flag names). A bad row fails the import with sheet, tab, row and
-  column.
-- CSVs and generated files are committed: data changes show as diffs; builds and tests never need
-  sheet access.
-- Generated files are never hand-edited. Fix the sheet, re-import. Re-imports are byte-identical.
-- Maps, entities and step scripts are not sheet data; they live in the project.
+## Game data
+- One custom `Resource` class per data type (`PonyData`, `MoveData`, `ItemData`), one `.tres` per item
+  in `res://data/<type>/<id>.tres`, holding everything about it. The file name is the id.
+- AI edits the `.tres` text directly. People edit in a **Data** editor plugin (`addons/<game>-data/`):
+  a table per type and a page per item that shows what a sheet can't (art playing, stats charted
+  against the rest, text as it looks in game).
+- Values in data, behaviour in code. No data field decides what code runs.
+- Nothing hidden: everything that exists in the game has its resource, even one that only exists to
+  make an effect work. One that shouldn't show in the UI says so with a field.
+- Text isn't in the resource: names and descriptions are in the translation CSVs by key from the id
+  (`pony.<id>.name`). The resource gives the keys.
+- Art by path: the resource stores paths and loads them on demand (`PonyData.load_frames()`).
+- One `GameData` autoload loads every type at boot and looks up by id (`GameData.pony(&"simber")`,
+  `GameData.ponies()`). `@tool`, so the editor plugin uses the same code.
+- Ids are `StringName`; saves and scenes store the string.
+- A headless **data check** loads every item and fails on a misspelled id, a broken reference or a
+  missing art file. Run it after any data change.
+- Maps, entities and cutscenes aren't data tables; they live in their scenes and scripts.
 
 ## Build order for a new game
 1. Command processor + logger + seeded RNG + save presets (day 1).
@@ -69,7 +76,7 @@ The designer edits tables in Google Sheets; the game never reads the sheet direc
 4. Walk grid + pathfinder + autopilot (`walk_to`, `interact`).
 5. Scenario runner with goal commands, door and interactable sweeps.
 6. Battle test bench generated from data.
-7. Cutscene runner on the same commands.
+7. `Cutscene` base class and the cutscene sweep.
 8. Progression chain: chapter scenarios linked by save presets.
 
 ## Where this comes from
@@ -148,4 +155,4 @@ Evidence from surveying the Unity projects (BGP `D:\yotes-git\BattleGemPonies`, 
 | Project | Change |
 | --- | --- |
 | UT Godot | Add walk grid from `Walls`/`Pits`/`Voids` physics, autopilot, `walk_to`. Change `test doors` to walk instead of teleport. Add map validator (closed, reachable). |
-| BGP (when ported) | Collapse ~15 layers per map to the fixed set. Turn painted prefab tiles into entity instances. Turn `TS_Special` layer toggles into story groups. Turn timelines into step scripts. One map per scene, not 30 groups in one scene. |
+| BGP (when ported) | Collapse ~15 layers per map to the fixed set. Turn painted prefab tiles into entity instances. Turn `TS_Special` layer toggles into story groups. Turn timelines into cutscene scripts. One map per scene, not 30 groups in one scene. |

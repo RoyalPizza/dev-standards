@@ -33,7 +33,7 @@ Official guide order: annotations, `class_name`, `extends`, doc comment, signals
 
 ## Structure
 - One class per file. No inner classes.
-- Enums used by multiple scripts: one per file, wrapped in a `class_name` script (`EnemyState.Value.IDLE`). Enums used by one script stay in that script.
+- Enums used by multiple scripts: all in one file, `res://data/enums/enums.gd`, `class_name Enums` (`Enums.Direction.UP`). Enums used by one script stay in that script.
 - One script per concrete entity: `evil_chicken.gd`. Its behavior lives there.
 - Max one inheritance level: `EvilChicken extends Enemy` is OK. No base-of-base chains.
 - No component nodes for behavior (HealthComponent, DamageComponent, etc.).
@@ -43,7 +43,7 @@ Official guide order: annotations, `class_name`, `extends`, doc comment, signals
 ## Nodes and scenes
 - Script-referenced nodes: `%UniqueName`. `$Child` only for direct children.
 - Cache node refs in `@onready`.
-- Parents call children / read child state. Children never use `get_parent()` or `../`.
+- Parents call children / read child state. A child may use `get_parent()` or `../` to reach the parent it always lives under (a cast member its cutscene, an entity its map). Never further up than that; anything else is an `@export`.
 - External dependencies via `@export`, not paths or group lookups.
 - `preload` assets a script always needs. Dynamic loading (e.g. scene manager): `load()` with `uid://` paths.
 - Autoloads sparingly: only truly global services (save, audio, scene change).

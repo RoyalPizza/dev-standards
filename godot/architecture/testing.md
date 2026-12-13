@@ -8,7 +8,7 @@ read that first.
 ## Layers
 | Layer | What it proves | Runs |
 | --- | --- | --- |
-| Logic tests | Pure functions: damage math, save round-trip, flag expressions | `--headless --script`, ms |
+| Logic tests | Pure functions: damage math, save round-trip, flag expressions | `-s` through `launch.gd`, ms |
 | Smoke scenes | One system with a real tree, ticked by hand | headless scene, seconds |
 | Map check | Maps are closed, reachable, wired ([map-tools.md](map-tools.md)) | headless, seconds |
 | Battle bench | Every move/spell/item/effect does what its data says | headless scene, generated from data |

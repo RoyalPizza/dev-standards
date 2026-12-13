@@ -33,7 +33,7 @@ itself through its own input**.
 - **Today:** `Obj_NPE` 2,700 lines, `BattleManager` 6,200 lines. UT: ~650 `GameObject.Find`.
 - **Going forward:**
   - One small script per kind: door, chest, npc.
-  - No NPE event lists. Per-NPC behaviour is a text step script, the same language as cutscenes and tests.
+  - No NPE event lists. Per-NPC behaviour is data on the NPC, or a small script or cutscene of its own.
   - References are fields, never names.
 
 ## 4. Story changes
@@ -47,8 +47,8 @@ itself through its own input**.
 ## 5. Story flags
 - **Today:** 698 hand-typed strings. A typo = silently broken progression.
 - **Going forward:**
-  - Flags live in the Google Sheet like all design data; the import generates the flag list.
-  - Unknown flag = error. Bad sheet row = import fails with tab, row, column.
+  - Flags are declared in one place in the project.
+  - Unknown flag = error. The data check fails on any bad id or reference.
   - A tool proves every flag can be set before it's needed.
 
 ## 6. Movement
@@ -61,10 +61,8 @@ itself through its own input**.
 ## 7. Cutscenes
 - **Today:** 129 timelines, 6 modes, hard-coded ones. 37 incomplete, 7 can't play.
 - **Going forward:**
-  - Text scripts, one step per line, each step waits for the last.
-  - Same commands as tests. Skip is built in.
-  - **Open:** game interprets the text, or AI writes code from it? Decide by trial on 3–5 real
-    cutscenes, including a heavy parallel one.
+  - One GDScript per cutscene: an `enum` of steps, each waiting for the last.
+  - Decided by trial in BGP: text steps were built and dropped; complex scenes were a pain as text.
 
 ## 8. Testing
 - **Today:** no world tests. Test Evidence reports "Passed" on a black screen. UT's door test teleports.
@@ -95,7 +93,6 @@ itself through its own input**.
   Revisit later.
 
 ## Open decisions
-- Cutscenes: interpreter vs AI-written code. Trial on 3–5 cutscenes.
 - Story groups: agreed for now; revisit on BGP's first maps.
 - Chapters: badges for now; refine with `skip-to` milestones.
 - Map check as a git pre-commit hook. Trial on one project.
@@ -109,5 +106,5 @@ itself through its own input**.
 4. Pathfinder + autopilot
 5. Scenarios, sweeps, watchdog
 6. Battle bench
-7. Cutscene runner
+7. Cutscene base + sweep
 8. Chapter playthrough

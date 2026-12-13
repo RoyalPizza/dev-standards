@@ -60,7 +60,7 @@ exits non-zero, the commit is refused. That would make a broken map impossible t
 ```sh
 #!/bin/sh
 # .githooks/pre-commit
-changed=$(git diff --cached --name-only -- godot/maps godot/entities godot/art/tilesets data/sheets)
+changed=$(git diff --cached --name-only -- godot/maps godot/entities godot/art/tilesets godot/data)
 [ -z "$changed" ] && exit 0
 timeout 120 godot --headless --path godot res://tools/map_check.tscn -- all || {
 	echo "Map check failed. See tools/out/maps/check.md"

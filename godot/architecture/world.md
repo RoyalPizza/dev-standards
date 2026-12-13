@@ -54,10 +54,10 @@ Map (GameMap)
   - The validator rejects any entity or prop whose origin is not on a cell; footprints are whole cells.
   - Characters move one whole cell per step and tween between cells; they rest only on cells.
   - `rendering/2d/snap/snap_2d_transforms_to_pixel` on.
-- Per-instance behaviour (what this NPC says, gives, does) is a **step script**, not inspector action
-  lists (BGP `Obj_NPE` event/condition/action chains). Entities export `on_interact`, `on_touch`,
-  `on_enter_view` as step script ids; see [cutscenes.md](cutscenes.md). The entity script only does
-  what every instance of its kind does.
+- Per-instance behaviour (what this NPC says, gives, does) is data on the instance (`dialogue_id`,
+  `item`) or, when it's more than that, its own small script or a `Cutscene` it plays (see
+  [cutscenes.md](cutscenes.md)). Never inspector action lists (BGP `Obj_NPE`
+  event/condition/action chains). The entity's kind script only does what every instance does.
 - Configure entities with `@export` vars in the inspector (`door.destination_map`,
   `door.arrival_marker`, `chest.item`, `npc.dialogue_id`). No config by tag or object name (UT's
   `GameObject.Find` and name-substring damage rules).
@@ -147,9 +147,8 @@ mechanism, two levels:
 - Status: agreed for now; revisit when building BGP's first maps.
 
 ## Flags and progression state
-- Flags are declared in the flags tab of the design sheet (id, description, who sets it). The
-  importer generates `res://data/flags.gd`; never edit it by hand. No flag exists unless it's in the
-  sheet (BGP's 698 `OverworldEvents` rows were typed by hand into conditions).
+- Flags are declared in one place in the project (id, description, who sets it). No flag exists
+  unless it's declared (BGP's 698 `OverworldEvents` rows were typed by hand into conditions).
 - Flag expressions are parsed at load. An unknown flag is an error, not `false`.
 - Progression state = flags + inventory + per-entity state keyed by global address. No ~150-field
   static class (UT `Globals`).

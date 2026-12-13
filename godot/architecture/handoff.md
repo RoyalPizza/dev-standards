@@ -25,9 +25,10 @@ Projects discussed:
 | --- | --- | --- |
 | 1 | Tilemaps | Tiles = art + terrain, 5 fixed layers. Big art = props (y-sorted entities with cell footprints). Grid style enforced by tools. One map per scene, grouped into areas; preload door destinations. |
 | 2 | Walkability | One master `WalkGrid` per map. Tile data, `Collision` layer and entities only fill it; everything asks it. `why x y` explains any cell. |
-| 3 | Objects | One small script per kind. NPE event lists replaced by text step scripts (`on_interact = "mom_talk"`). |
+| 3 | Objects | One small script per kind. NPE event lists replaced by data on the instance, or its own script or cutscene. |
 | 4 | Story changes | `active_when` on entities + `StoryGroup` nodes; active = own condition AND all parent groups. "For now; adjust when it's time." |
-| 5 | Flags / data | Google Sheets is the source for all design data (owner's designer loves it). Import validates and generates `.tres` + `flags.gd`; CSVs + output committed. |
+| 5 | Flags / data | Godot is the only source: one `.tres` per item, edited as text by AI and in a Data editor plugin by people. No sheets, no importer (BGP, 2026-10-28). |
+| 7 | Cutscenes | One GDScript per cutscene, steps an `enum`, on a small `Cutscene` base. Text steps tried in BGP and dropped (2026-11-08); enum steps 2026-11-16. |
 | 6 | Movement | One `AStarGrid2D` pathfinder + one walk implementation. Patrols = marker lists. Blocked: wait 1 s, re-path, else keep waiting; cutscene/test walks time out loudly. |
 | 8 | Testing | Goals not recordings; autopilot presses real input. Cheats free in setup, then fair play (`# fair` = no teleport/flags). Watchdog. Battle bench generated from data; BattleBot stays. Chapters = BGP badges, `skip-to` milestones as steps inside. |
 | 9 | Map check | Run **by hand** for now. |
@@ -35,8 +36,6 @@ Projects discussed:
 | 10 | Bootstrap | Always boot through the master scene. Launch options warp past menus: `--preset`, `--warp`, `--scenario`. |
 
 ## Open (owner wants to decide later)
-- **Cutscenes: interpreter (a) vs spec-only, AI writes code (b).** Owner unsure, especially for heavy
-  parallel scenes. Trial plan in `cutscenes.md`. Also decides how NPC step scripts run (topic 3).
 - **Git pre-commit hook for map check.** New to the owner; very interested. Documented in
   `map-tools.md` with a trial plan.
 - **Bootstrap / direct map launch.** Owner wants a deeper talk: games need game data, a player, a
@@ -47,14 +46,7 @@ Projects discussed:
 ## Next steps (pick one with the owner)
 1. **Bootstrap deep-dive** (owner flagged it as needing a deeper talk): what the master scene sets up,
    how `--warp`/`--preset` hook in, what tests need.
-2. **Cutscene trial**: pick 3–5 BGP cutscenes (one heavy parallel, one branching/battle) from
-   `D:\yotes-git\BattleGemPonies\Assets\_Yotes\Data\World\Cutscenes\` and `Notes\Cutscenes\Cutscene-Status.md`.
-3. **Pre-commit hook trial** on one project.
-4. **Apply to UT Godot**: walk grid from `Walls`/`Pits`/`Voids`, autopilot + `walk_to`, door sweep
+2. **Pre-commit hook trial** on one project.
+3. **Apply to UT Godot**: walk grid from `Walls`/`Pits`/`Voids`, autopilot + `walk_to`, door sweep
    that walks instead of teleporting, map check (closed/reachable). Biggest immediate payoff.
-5. **Review the presentation** with the owner before it goes to the team.
-
-## Notes
-- Topic 7 (cutscenes) and 3 (NPC behaviour) share the step-script runner; keep them consistent.
-- The detailed docs still describe option (a) for cutscenes; if (b) wins, rewrite `cutscenes.md` and
-  the step-script parts of `world.md`.
+4. **Review the presentation** with the owner before it goes to the team.
