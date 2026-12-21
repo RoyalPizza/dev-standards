@@ -10,6 +10,7 @@ Each standard is a set of instructions for an AI coding agent. It is not documen
 | --- | --- | --- |
 | [Principles](principles/principles.md) | How all software is built: native not web, small and light, few dependencies, purpose-built tools, Python for scripts | Draft |
 | [Git](git/git.md) | Attribution: no AI co-authors or footers in commits, PRs or code (all projects) | Draft |
+| [GitHub](github/github.md) | Repo description, README contents and screenshots, review before making a repo public (all projects) | Draft |
 | [Godot](godot/godot.md) | Project layout, headless scripts (Godot 4.x) | Draft |
 | [GDScript](godot/gdscript.md) | GDScript style, typing, script layout, nodes, update loops, signals (Godot 4.x) | Draft |
 | [Godot architecture](godot/architecture/architecture.md) | 2D game architecture for AI building and testing: maps, walkability, map tools, autoplay testing, cutscenes | Draft |
