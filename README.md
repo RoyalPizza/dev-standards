@@ -13,11 +13,11 @@ Each standard is a set of instructions for an AI coding agent. It is not documen
 | [Godot](godot/godot.md) | Project layout, headless scripts (Godot 4.x) | Draft |
 | [GDScript](godot/gdscript.md) | GDScript style, typing, script layout, nodes, update loops, signals (Godot 4.x) | Draft |
 | [Godot architecture](godot/architecture/architecture.md) | 2D game architecture for AI building and testing: maps, walkability, map tools, autoplay testing, cutscenes | Draft |
-| [Unity](unity/unity.md) | Project layout | Draft |
+| [Unity](unity/unity.md) | Project layout, scenes | Draft |
 | [C# (Unity)](unity/csharp.md) | C# style, typing, script layout, GameObjects, update loops, events (Unity) | Draft |
 | [Unity → Godot conversion](unity-to-godot-conversion/unity-to-godot-conversion.md) | Porting a Unity 2D game to Godot 4.x: process, Unity data, parity testing, builds, gotchas, lessons | Draft |
 | [C++](cpp/cpp.md) | C-style C++: allowed C++ subset, structs + free functions, switch dispatch, script-only builds | Draft |
-| [Themes](themes/themes.md) | Colour themes for desktop apps (Dear ImGui); [Matsuri](themes/matsuri.md) is the default | Draft |
+| [Themes](themes/themes.md) | Colour themes for desktop apps (Dear ImGui); [Matsuri](themes/matsuri.md) is the default; [visual taste](themes/visual-taste.md) for inspiration | Draft |
 | [Web](web/web.md) | Web project layout, architecture, HTTP API, security, data, settings, running | Draft |
 | [HTML/CSS](web/html.md) | HTML markup, page skeleton, classless CSS base + app.css | Draft |
 | [JavaScript](web/javascript.md) | Vanilla browser JS, no build: style, DOM, API calls | Draft |
@@ -30,13 +30,15 @@ Point the project's agent instructions (`CLAUDE.md`, `AGENTS.md`, etc.) at the s
 ## Repository layout
 
 ```
-standards/
+dev-standards/
 ├── README.md        # This file: what the repo is and an index of standards
 └── <topic>/         # One folder per topic, e.g. godot/
     └── <name>.md    # One file per standard, e.g. gdscript.md
 ```
 
-Folders are `kebab-case`. Files are `kebab-case.md`.
+Supporting files (scripts to copy into projects, images) sit next to the standard that uses them, e.g. `godot/launch.gd`. A large topic can use subfolders, e.g. `godot/architecture/`.
+
+Folders are `kebab-case`. Standard files are `kebab-case.md`.
 
 Exceptions, always all caps: `README.md`, `TASKS.md`, and any name a tool requires (`CLAUDE.md`, `AGENTS.md`). No other file is all caps.
 
